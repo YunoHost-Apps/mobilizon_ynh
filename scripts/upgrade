@@ -80,7 +80,7 @@ if ynh_app_upgrading_from_version_before_or_equal_to 5.2.4~ynh3  ; then
     ynh_app_setting_delete  --key=protect_against_basic_auth_spoofing
 fi
 
-if ynh_app_upgrading_from_version_before 5.2.4~ynh4  ; then
+if ynh_app_upgrading_from_version_before 5.3.0~ynh2  ; then
 ynh_config_add --template="config_admin.exs" --destination="$install_dir/config_admin.exs"
 chmod -R o-rwx "$install_dir/config_admin.exs"
 chown -R "$app:www-data" "$install_dir/config_admin.exs"
@@ -96,10 +96,14 @@ fi
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
-ynh_setup_source --dest_dir="$install_dir/live" --full_replace --keep="config.exs config_admin.exs"
+if [[ $YNH_DEBIAN_VERSION == "bookworm" ]]; then
+    ynh_setup_source --dest_dir="$install_dir/live" --full_replace --keep="config.exs config_admin.exs"
+else
+    ynh_setup_source --dest_dir="$install_dir/live" --source_id="trixie" --full_replace --keep="config.exs config_admin.exs"
+fi
 
 #=================================================
-# UPDATE A CONFIG FILE
+# UPDATE AND CHECKSUM CONFIGS FILES
 #=================================================
 ynh_script_progression "Updating configuration..."
 
@@ -109,7 +113,13 @@ ynh_backup_if_checksum_is_different "$install_dir/config.exs"
 ynh_replace --match="adapter: Bamboo.SMTPAdapter," --replace="adapter: Swoosh.Adapters.SMTP," --file="$install_dir/config.exs"
 ynh_replace --match="server: \"127.0.0.1\"," --replace="relay: \"127.0.0.1\"," --file="$install_dir/config.exs"
 
+if ynh_app_upgrading_from_version_before_or_equal_to 5.2.4~ynh3; then
+    ynh_replace --match="server_name_indication: '$domain'," --replace="server_name_indication: \"$domain\"," --file="$install_dir/config.exs"
+fi
+
 ynh_store_file_checksum "$install_dir/config.exs"
+
+ynh_backup_if_checksum_is_different "$install_dir/config_admin.exs"
 
 #=================================================
 # MAKE SETUP

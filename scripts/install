@@ -36,7 +36,11 @@ ynh_psql_db_shell <<< "CREATE EXTENSION IF NOT EXISTS unaccent;"
 #=================================================
 ynh_script_progression "Setting up source files..."
 
-ynh_setup_source --dest_dir="$install_dir/live"
+if [[ $YNH_DEBIAN_VERSION == "bookworm" ]]; then
+    ynh_setup_source --dest_dir="$install_dir/live"
+else
+    ynh_setup_source --dest_dir="$install_dir/live" --source_id="trixie"
+fi
 
 ynh_config_add --template="config_admin.exs" --destination="$install_dir/config_admin.exs"
 
