@@ -84,7 +84,11 @@ fi
 #=================================================
 ynh_script_progression "Upgrading source files..."
 
-ynh_setup_source --dest_dir="$install_dir/live" --full_replace --keep="config.exs"
+if [[ $YNH_DEBIAN_VERSION == "bookworm" ]]; then
+    ynh_setup_source --dest_dir="$install_dir/live" --full_replace --keep="config.exs"
+else
+    ynh_setup_source --dest_dir="$install_dir/live" --source_id="trixie" --full_replace --keep="config.exs"
+fi
 
 #=================================================
 # UPDATE A CONFIG FILE
