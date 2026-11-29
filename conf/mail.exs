@@ -16,7 +16,7 @@ config :mobilizon, Mobilizon.Web.Email.Mailer,
     verify: :verify_peer,
     versions: [:"tlsv1.2", :"tlsv1.3"],
     cacerts: :public_key.cacerts_get(),
-    server_name_indication: '__DOMAIN__',
+    server_name_indication: "__DOMAIN__",
     depth: 99
   ],
   retries: 2,
