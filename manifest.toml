@@ -7,7 +7,7 @@ name = "Mobilizon"
 description.en = "Decentralized and federated platform to organize events"
 description.fr = "Plateforme décentralisée et fédérée pour organiser des événements"
 
-version = "5.2.4~ynh3"
+version = "5.3.0~ynh1"
 
 maintainers = ["rodinux"]
 
@@ -45,10 +45,17 @@ ram.runtime = "400M"
 [resources]
     [resources.sources.main]
     prefetch = false
-    amd64.url = "https://packages.mobilizon.org/5.2.4/mobilizon_5.2.4_debian-bookworm_amd64.tar.gz"
-    amd64.sha256 = "c77b276e18fb3d79f35c4ca6d976e9c6fed5548d98e60b6dfd5c1aada8a107e7"
-    arm64.url = "https://packages.mobilizon.org/5.2.4/mobilizon_5.2.4_debian-bookworm_arm64.tar.gz"
-    arm64.sha256 = "83eec284b510b3aa662fd07f3c152887cf1f4847807a688d7537aee2f748051a"
+    amd64.url = "https://packages.mobilizon.org/5.3.0/mobilizon_5.3.0_debian-bookworm_amd64.tar.gz"
+    amd64.sha256 = "e0c14696ab60f6f8e55d003095544de61bc84a93d8dea06e0b511226feedc373"
+    arm64.url = "https://packages.mobilizon.org/5.3.0/mobilizon_5.3.0_arm64.tar.gz"
+    arm64.sha256 = "0fcd899b5a6c09cd5fe49716b2917abfb352860f265b23e96f9a72d4cba5fa7a"
+
+    [resources.sources.trixie]
+    prefetch = false
+    amd64.url = "https://packages.mobilizon.org/5.3.0/mobilizon_5.3.0_debian-trixie_amd64.tar.gz"
+    amd64.sha256 = "104ba11800f1044f845d02f9ca959693b8ababaf69a9850728a32dd176adfa13"
+    arm64.url = "https://packages.mobilizon.org/5.3.0/mobilizon_5.3.0_arm64.tar.gz"
+    arm64.sha256 = "0fcd899b5a6c09cd5fe49716b2917abfb352860f265b23e96f9a72d4cba5fa7a"
 
     [resources.system_user]
 
