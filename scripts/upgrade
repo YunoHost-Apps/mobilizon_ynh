@@ -101,7 +101,6 @@ ynh_replace --match="adapter: Bamboo.SMTPAdapter," --replace="adapter: Swoosh.Ad
 ynh_replace --match="server: \"127.0.0.1\"," --replace="relay: \"127.0.0.1\"," --file="$install_dir/config.exs"
 
 if ynh_app_upgrading_from_version_before_or_equal_to 5.2.4~ynh3; then
-    ynh_replace --match="$match" --replace="$replace" --file="$file"
     ynh_replace --match="server_name_indication: '$domain'," --replace="server_name_indication: \"$domain\"," --file="$install_dir/config.exs"
 fi
 
